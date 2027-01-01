@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PasteBox · 看板娘演示</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f2f7;color:#1c1c22}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffd6e7,#c9d8ff)}
+  .brand b{font-size:24px;letter-spacing:-.5px}
+  .brand small{display:block;color:#8a8a96;font-size:11px;font-weight:400}
+  .tools{display:flex;align-items:flex-end;gap:8px}
+  .btn{background:#fff;border:1px solid #e8e8ef;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .btn:active{transform:scale(.96)}
+  /* 她的位置：原吉祥物位，底部与按钮对齐 */
+  #live2d-slot{position:relative;width:48px;height:42px;flex-shrink:0;cursor:pointer}
+  #waifu{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;
+    transform:translateX(-50%) scale(.25)!important;transform-origin:bottom center;z-index:30;
+    transition:none!important;clip-path:inset(0 0 42% 0)} /* 胸部以下不显示 */
+  #waifu:hover,#waifu:active{transform:translateX(-50%) scale(.25)!important} /* 点击不放大 */
+  #waifu-tool,#waifu-tips,#waifu-toggle{display:none!important} /* 无功能按钮 */
+  .card{background:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.04);position:relative}
+  .chip{display:inline-block;background:#fff;border:1px solid #e8e8ef;border-radius:999px;padding:6px 14px;font-size:13px}
+  textarea{width:100%;border:none;outline:none;resize:none;font:inherit;font-size:16px;min-height:200px;margin-top:14px;background:transparent}
+  textarea::placeholder{color:#b9b9c4}
+  .expand{position:absolute;right:16px;bottom:16px;width:36px;height:36px;border:1px solid #e8e8ef;border-radius:50%;background:#fff;color:#888;cursor:pointer}
+  .label{font-size:13px;color:#8a8a96;margin:4px 2px 10px}
+  .quick{display:flex;gap:8px;margin-bottom:14px}
+  .quick button{flex:1;background:#fff;border:none;border-radius:18px;padding:16px 0;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .quick button:active{transform:scale(.96)}
+  .quick .on{outline:2px solid #ff4d8d}
+  .seg{display:flex;background:#f2f2f7;border-radius:999px;padding:4px;font-size:14px;text-align:center}
+  .seg span{flex:1;padding:9px 0;border-radius:999px;cursor:pointer}
+  .seg .on{background:#fff;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .expire{text-align:right;color:#ff2d78;font-size:13px;font-weight:600;margin:10px 2px}
+  .row{display:flex;gap:10px}
+  .inputs{flex:1}
+  .inputs input{width:100%;border:1px solid #e8e8ef;border-radius:16px;padding:14px;font:inherit;font-size:15px;margin-bottom:10px;outline:none}
+  .upload{border:none;background:#3b6cff;color:#fff;border-radius:20px;padding:0 30px;font-size:17px;cursor:pointer}
+  .upload:active{transform:scale(.97)}
+  /* 通知气泡：从她左边弹出 */
+  #bubble{position:fixed;right:150px;top:64px;max-width:240px;background:#fff;border-radius:16px;padding:11px 14px;
+    font-size:13px;line-height:1.55;box-shadow:0 10px 28px rgba(0,0,0,.13);opacity:0;transform:translateY(-6px);
+    transition:all .35s cubic-bezier(.34,1.4,.64,1);z-index:99;pointer-events:none}
+  #bubble.show{opacity:1;transform:none;pointer-events:auto}
+  #bubble button{margin-top:8px;border:none;background:#3b6cff;color:#fff;border-radius:999px;padding:5px 16px;font-size:12px;cursor:pointer}
+  footer{text-align:center;color:#9a9aa6;font-size:13px;padding:10px 0 26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"></div>
+    <div><b>PasteBox</b><small>A clean and fast paste toolkit</small></div>
+  </div>
+  <div class="tools">
+    <button class="btn" onclick="say('叮咚！你有 3 条未读站内信 📬',true)" title="站内通知">🔔</button>
+    <div id="live2d-slot" title="点我互动"></div>
+    <button class="btn" onclick="say('个人中心在这里～')">Hi · Lyn ›</button>
+  </div>
+</header>
+
+<div class="card">
+  <span class="chip">☁ 订阅</span>
+  <textarea placeholder="在这里粘贴代码、节点或文本…"></textarea>
+  <button class="expand" onclick="say('编辑器展开啦')">⤢</button>
+</div>
+
+<div class="label">快捷操作</div>
+<div class="quick">
+  <button onclick="say('导入文件？放马过来')">导入</button>
+  <button onclick="say('粘贴好了吗？')">粘贴</button>
+  <button onclick="say('清空啦，盒子空空的')">清空</button>
+  <button onclick="say('编码模式，认真脸')">编码</button>
+  <button class="on" onclick="say('解码模式，交给我')">解码</button>
+</div>
+
+<div class="card">
+  <div class="label" style="margin-top:0">有效期</div>
+  <div class="seg" id="seg">
+    <span>10分钟</span><span>1天</span><span class="on">7天</span><span>30天</span><span>不过期</span>
+  </div>
+  <div class="expire" id="expire"></div>
+  <div class="row">
+    <div class="inputs">
+      <input placeholder="自定义后缀">
+      <input placeholder="备注名称" style="margin-bottom:0">
+    </div>
+    <button class="upload" onclick="say('装盒成功啦！链接生成好了 🎉')">⬆<br>上传</button>
+  </div>
+</div>
+
+<footer>我将一败涂地，郁郁而死。</footer>
+<div id="bubble"></div>
+
+<script>
+var lines=['嘿嘿，被你发现啦～','别戳啦，我在认真站岗呢','今天想往盒子里装点什么？','粘贴完记得点上传哦','陪你整理盒子好不好？'],idx=0,timer=null;
+function say(text,withBtn){
+  var b=document.getElementById('bubble');
+  b.innerHTML='';
+  b.appendChild(document.createTextNode(text));
+  if(withBtn){
+    b.appendChild(document.createElement('br'));
+    var btn=document.createElement('button');
+    btn.textContent='查看';
+    btn.onclick=function(){say('好嘞，这就打开通知列表～')};
+    b.appendChild(btn);
+  }
+  b.classList.add('show');
+  clearTimeout(timer);
+  timer=setTimeout(function(){b.classList.remove('show')},withBtn?6000:3500);
+}
+document.getElementById('seg').addEventListener('click',function(e){
+  if(e.target.tagName!=='SPAN')return;
+  this.querySelectorAll('span').forEach(function(s){s.classList.remove('on')});
+  e.target.classList.add('on');
+  say('有效期改成「'+e.target.textContent+'」啦');
+});
+(function(){
+  var d=new Date(Date.now()+7*864e5),p=function(n){return String(n).padStart(2,'0')};
+  document.getElementById('expire').textContent=
+    d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+' 过期';
+})();
+/* 点她：表情动作由模型本体触发，这里同步冒台词 */
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#waifu'))say(lines[idx++%lines.length]);
+},true);
+/* 把看板娘搬进顶栏吉祥物位 */
+function mountWaifu(){
+  var w=document.getElementById('waifu'),slot=document.getElementById('live2d-slot');
+  if(w&&slot&&w.parentNode!==slot)slot.appendChild(w);
+}
+new MutationObserver(mountWaifu).observe(document.body,{childList:true,subtree:true});
+</script>
+<!-- Live2D 看板娘组件：stevenjoezhang/live2d-widget -->
+<script src="https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js"></script>
+</body>
+</html>
