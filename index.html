@@ -1121,7 +1121,7 @@ body.theme-dark #submitBtn.is-update:hover:not(:disabled) {
 </style>
 <style>
 /* Live2D 看板娘：原吉祥物位，底部与按钮对齐，胸部以下不显示，大小锁死 */
-.editor-zone{position:relative;overflow:visible}
+.bento-card.editor-zone{position:relative;overflow:visible!important}
 .live2d-slot{position:absolute;right:26px;top:-58px;width:76px;height:62px;z-index:40;cursor:pointer}
 #waifu{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;
   transform:translateX(-50%) scale(.3)!important;transform-origin:bottom center;z-index:40;
@@ -1303,17 +1303,7 @@ function mountWaifu(){
 }
 new MutationObserver(mountWaifu).observe(document.body,{childList:true,subtree:true});
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/waifu.css">
-<script src="https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/waifu-tips.js"></script>
-<script>
-try{localStorage.removeItem('modelId');localStorage.removeItem('modelTexturesId');}catch(e){}
-initWidget({
-  waifuPath:'https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/waifu-tips.json',
-  cdnPath:'https://fastly.jsdelivr.net/gh/fghrsh/live2d_api/',
-  cubism2Path:'https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/live2d.min.js',
-  cubism5Path:'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js',
-  modelId:0,modelTexturesId:0,tools:[],drag:false,showToggleAfterQuit:false,logLevel:'error'
-});
-</script>
+<script>try{localStorage.setItem('modelId','0');localStorage.setItem('modelTexturesId','0');}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js"></script>
 </body>
 </html>
