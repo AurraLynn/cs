@@ -1122,11 +1122,11 @@ body.theme-dark #submitBtn.is-update:hover:not(:disabled) {
 <style>
 /* Live2D 看板娘：原吉祥物位，底部与按钮对齐，胸部以下不显示，大小锁死 */
 .bento-card.editor-zone{position:relative;overflow:visible!important}
-.live2d-slot{position:absolute;right:26px;top:-58px;width:76px;height:62px;z-index:40;cursor:pointer}
+.live2d-slot{position:absolute;right:26px;top:-64px;width:76px;height:68px;z-index:40;cursor:pointer}
 #waifu{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;
-  transform:translateX(-50%) scale(.3)!important;transform-origin:bottom center;z-index:40;
-  transition:none!important;clip-path:inset(0 0 34% 0)}
-#waifu:hover,#waifu:active{transform:translateX(-50%) scale(.3)!important}
+  transform:translateX(-50%) scale(.26)!important;transform-origin:bottom center;z-index:40;
+  transition:none!important;clip-path:inset(0 0 10% 0);bottom:-8px!important}
+#waifu:hover,#waifu:active{transform:translateX(-50%) scale(.26)!important}
 #waifu-tool,#waifu-tips,#waifu-toggle{display:none!important}
 #bubble{position:fixed;right:130px;top:96px;max-width:240px;background:var(--bg-card,#fff);color:var(--txt-primary);
   border:1px solid var(--border-glass,#e8e8ef);border-radius:16px;padding:11px 14px;font-size:13px;line-height:1.55;
@@ -1303,7 +1303,7 @@ function mountWaifu(){
 }
 new MutationObserver(mountWaifu).observe(document.body,{childList:true,subtree:true});
 </script>
-<script>try{localStorage.setItem('modelId','0');localStorage.setItem('modelTexturesId','0');}catch(e){}</script>
+<script>try{localStorage.setItem('modelId','1');localStorage.setItem('modelTexturesId','0');}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js"></script>
 </body>
 </html>
