@@ -13,14 +13,15 @@
   .brand b{font-size:24px;letter-spacing:-.5px}
   .brand small{display:block;color:#8a8a96;font-size:11px;font-weight:400}
   .tools{display:flex;align-items:flex-end;gap:8px}
-  .btn{background:#fff;border:1px solid #e8e8ef;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .btn{background:#fff;border:1px solid #e8e8ef;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);white-space:nowrap}
+  @media (max-width:480px){.brand small{display:none}.brand b{font-size:21px}}
   .btn:active{transform:scale(.96)}
   /* 她的位置：原吉祥物位，底部与按钮对齐 */
-  #live2d-slot{position:relative;width:48px;height:42px;flex-shrink:0;cursor:pointer}
+  #live2d-slot{position:relative;width:56px;height:50px;flex-shrink:0;cursor:pointer}
   #waifu{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;
-    transform:translateX(-50%) scale(.25)!important;transform-origin:bottom center;z-index:30;
-    transition:none!important;clip-path:inset(0 0 42% 0)} /* 胸部以下不显示 */
-  #waifu:hover,#waifu:active{transform:translateX(-50%) scale(.25)!important} /* 点击不放大 */
+    transform:translateX(-50%) scale(.2)!important;transform-origin:bottom center;z-index:30;
+    transition:none!important;clip-path:inset(0 0 26% 0)} /* 胸部以下不显示 */
+  #waifu:hover,#waifu:active{transform:translateX(-50%) scale(.2)!important} /* 点击不放大 */
   #waifu-tool,#waifu-tips,#waifu-toggle{display:none!important} /* 无功能按钮 */
   .card{background:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.04);position:relative}
   .chip{display:inline-block;background:#fff;border:1px solid #e8e8ef;border-radius:999px;padding:6px 14px;font-size:13px}
